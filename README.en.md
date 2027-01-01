@@ -77,3 +77,6 @@ python3 -m unittest discover -s tests -v
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+
+WebVTT: `--format vtt` (or `--format all` for SRT+ASS+VTT). Keyword words carry a `<c.keyword>` class, styleable via `::cue(.keyword)`.

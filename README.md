@@ -78,3 +78,6 @@ python3 -m unittest discover -s tests -v
 ## Licencia
 
 MIT — ver [LICENSE](LICENSE).
+
+
+WebVTT: `--format vtt` (o `--format all` para SRT+ASS+VTT). Las palabras clave van con clase `<c.keyword>` para estilarlas con `::cue(.keyword)`.

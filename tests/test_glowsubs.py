@@ -14,6 +14,7 @@ from glowsubs.core import (
     parse_words,
     render_ass,
     render_srt,
+    render_vtt,
 )
 
 
@@ -85,6 +86,12 @@ class RenderTests(unittest.TestCase):
         self.assertIn(r"{\b1\c&H0000FFFF&}En{\b0\c&H00FFFFFF&}", ass)
         self.assertEqual(ass.count("Dialogue:"), 8)
 
+    def test_vtt_keyword_class_and_escaping(self):
+        vtt = render_vtt(self.groups, keywords=["oye"])
+        self.assertTrue(vtt.startswith("WEBVTT"))
+        self.assertIn("00:00:00.000 --> 00:00:01.150", vtt)
+        self.assertIn("<c.keyword>OYE</c>", vtt)
+
     def test_uppercase(self):
         srt = render_srt(self.groups, uppercase=True)
         self.assertIn("EN ESTE PUEBLO, SI", srt)
@@ -114,6 +121,14 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result, 0)
             self.assertIn("OYE", output_base.with_suffix(".srt").read_text(encoding="utf-8"))
             self.assertIn("Dialogue:", output_base.with_suffix(".ass").read_text(encoding="utf-8"))
+
+    def test_cli_writes_vtt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "palabras.json"
+            source.write_text(json.dumps(WORDS), encoding="utf-8")
+            result = main([str(source), "--format", "vtt", "--keywords", "OYE"])
+            self.assertEqual(result, 0)
+            self.assertIn("<c.keyword>OYE</c>", source.with_suffix(".vtt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from .core import group_words, load_words, render_ass, render_srt
+from .core import group_words, load_words, render_ass, render_srt, render_vtt
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,9 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--format",
-        choices=("srt", "ass", "both"),
+        choices=("srt", "ass", "vtt", "both", "all"),
         default="both",
-        help="formato de salida (por defecto: both)",
+        help="formato de salida: srt, ass, vtt, both (srt+ass) o all (por defecto: both)",
     )
     parser.add_argument(
         "--words-per-group",
@@ -72,16 +72,15 @@ def build_parser() -> argparse.ArgumentParser:
 def _output_paths(input_path: Path, output: str | None, output_format: str) -> dict[str, Path]:
     if output:
         requested = Path(output)
-        if output_format == "both":
-            base = requested.with_suffix("") if requested.suffix.lower() in {".srt", ".ass"} else requested
-            return {"srt": base.with_suffix(".srt"), "ass": base.with_suffix(".ass")}
+        if output_format in {"both", "all"}:
+            base = requested.with_suffix("") if requested.suffix.lower() in {".srt", ".ass", ".vtt"} else requested
+            formats = ("srt", "ass") if output_format == "both" else ("srt", "ass", "vtt")
+            return {fmt: base.with_suffix(f".{fmt}") for fmt in formats}
         return {output_format: requested}
 
-    if output_format == "both":
-        return {
-            "srt": input_path.with_suffix(".srt"),
-            "ass": input_path.with_suffix(".ass"),
-        }
+    if output_format in {"both", "all"}:
+        formats = ("srt", "ass") if output_format == "both" else ("srt", "ass", "vtt")
+        return {fmt: input_path.with_suffix(f".{fmt}") for fmt in formats}
     return {output_format: input_path.with_suffix(f".{output_format}")}
 
 
@@ -100,6 +99,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         rendered = {
             "srt": render_srt(
+                groups,
+                keywords=keywords,
+                highlight_color=args.highlight_color,
+                uppercase=args.uppercase,
+            ),
+            "vtt": render_vtt(
                 groups,
                 keywords=keywords,
                 highlight_color=args.highlight_color,

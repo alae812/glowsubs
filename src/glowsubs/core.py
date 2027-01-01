@@ -186,6 +186,45 @@ def _ass_color(rgb_hex: str) -> str:
     return f"&H00{blue}{green}{red}&"
 
 
+def format_vtt_time(seconds: float) -> str:
+    return format_srt_time(seconds).replace(",", ".")
+
+
+def _escape_vtt(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def render_vtt(
+    groups: Sequence[Sequence[Word]],
+    keywords: Iterable[str] = (),
+    highlight_color: str = "FFFF00",
+    uppercase: bool = False,
+) -> str:
+    """Render grouped words as WebVTT for HTML5 players.
+
+    Keyword words are wrapped in a ``<c.keyword>`` class so pages can style
+    them with ``::cue(.keyword)``; the highlight colour is documented in a
+    NOTE block because WebVTT cues cannot carry inline colours.
+    """
+
+    color = _validate_hex_color(highlight_color)
+    keyword_list = list(keywords)
+    blocks = [f"WEBVTT\n\nNOTE keyword colour #{color}; style with ::cue(.keyword)"]
+    for group in groups:
+        if not group:
+            continue
+        start = group[0].start
+        end = max(group[-1].end, start + 0.04)
+        rendered = []
+        for word in group:
+            text = _escape_vtt(word.text.upper() if uppercase else word.text)
+            if _is_keyword(word.text, keyword_list):
+                text = f"<c.keyword>{text}</c>"
+            rendered.append(text)
+        blocks.append(f"{format_vtt_time(start)} --> {format_vtt_time(end)}\n" + " ".join(rendered))
+    return "\n\n".join(blocks) + "\n"
+
+
 def _escape_ass(text: str) -> str:
     return text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}").replace("\n", r"\N")
 

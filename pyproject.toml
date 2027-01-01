@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glowsubs"
-version = "0.1.0"
-description = "Convierte alineaciones de palabras tipo Whisper en subtítulos palabra a palabra SRT y ASS"
+version = "0.2.0"
+description = "Convierte alineaciones de palabras tipo Whisper en subtítulos palabra a palabra SRT, ASS y WebVTT"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
