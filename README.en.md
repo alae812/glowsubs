@@ -1,5 +1,7 @@
 # glowsubs
 
+![GlowSubs demo](assets/demo.svg)
+
 A small, dependency-free Python tool that converts Whisper-style word
 alignments (timed words in JSON) into **word-by-word** subtitles in **SRT**
 and **ASS** format, aimed at short vertical videos.
@@ -80,3 +82,10 @@ MIT — see [LICENSE](LICENSE).
 
 
 WebVTT: `--format vtt` (or `--format all` for SRT+ASS+VTT). Keyword words carry a `<c.keyword>` class, styleable via `::cue(.keyword)`.
+
+
+## Install
+
+```bash
+pip install glowsubs
+```

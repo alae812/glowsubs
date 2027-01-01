@@ -1,5 +1,7 @@
 # glowsubs
 
+![GlowSubs demo](assets/demo.svg)
+
 Herramienta pequeña en Python, sin dependencias, que convierte una alineación
 de palabras tipo Whisper (palabras con tiempos en JSON) en subtítulos
 **palabra a palabra** en formato **SRT** y **ASS**, pensados para vídeos
@@ -81,3 +83,10 @@ MIT — ver [LICENSE](LICENSE).
 
 
 WebVTT: `--format vtt` (o `--format all` para SRT+ASS+VTT). Las palabras clave van con clase `<c.keyword>` para estilarlas con `::cue(.keyword)`.
+
+
+## Instalación
+
+```bash
+pip install glowsubs
+```
