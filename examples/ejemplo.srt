@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:01,150
+En este pueblo, si
+
+2
+00:00:01,150 --> 00:00:01,900
+dices <font color="#FFFF00">OYE</font>
+
+3
+00:00:03,200 --> 00:00:04,200
+aparece <font color="#FFFF00">Hades</font>

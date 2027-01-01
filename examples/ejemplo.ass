@@ -1,0 +1,22 @@
+[Script Info]
+Title: glowsubs
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF&,&H0000FFFF&,&H00000000&,&H64000000&,1,0,0,0,100,100,0,0,1,4,1,2,60,60,220,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.20,Default,,0,0,0,,{\b1\c&H0000FFFF&}En{\b0\c&H00FFFFFF&} este pueblo, si
+Dialogue: 0,0:00:00.20,0:00:00.50,Default,,0,0,0,,En {\b1\c&H0000FFFF&}este{\b0\c&H00FFFFFF&} pueblo, si
+Dialogue: 0,0:00:00.50,0:00:00.90,Default,,0,0,0,,En este {\b1\c&H0000FFFF&}pueblo,{\b0\c&H00FFFFFF&} si
+Dialogue: 0,0:00:01.00,0:00:01.15,Default,,0,0,0,,En este pueblo, {\b1\c&H0000FFFF&}si{\b0\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.15,0:00:01.45,Default,,0,0,0,,{\b1\c&H0000FFFF&}dices{\b0\c&H00FFFFFF&} {\c&H0000FFFF&}OYE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.45,0:00:01.90,Default,,0,0,0,,dices {\b1\c&H0000FFFF&}OYE{\b0\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.20,0:00:03.70,Default,,0,0,0,,{\b1\c&H0000FFFF&}aparece{\b0\c&H00FFFFFF&} {\c&H0000FFFF&}Hades{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.70,0:00:04.20,Default,,0,0,0,,aparece {\b1\c&H0000FFFF&}Hades{\b0\c&H00FFFFFF&}
