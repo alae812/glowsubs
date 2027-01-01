@@ -53,7 +53,7 @@ O instalándolo como comando:
 
 ```bash
 pip install .
-glowGlowSubss.json --keywords OYE,Hades
+glowsubs words.json --keywords OYE,Hades
 ```
 
 ### Opciones
